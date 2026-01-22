@@ -1,0 +1,152 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "philosophy": "Fusion over Imitation. Medical credibility meets Botanical warmth. No 'Hospital Green'. No 'Tech Blue'.",
+    "emotional_tone": "Calm, Trustworthy, Clinical yet Organic, Empathetic",
+    "archetype": "Organic & Earthy (Archetype 1) + Swiss Clarity (Archetype 4)"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, sans-serif",
+      "weights": ["500", "700"],
+      "usage": "Main titles, Section headers, Result outcomes",
+      "tracking": "tracking-tight",
+      "notes": "Modern, geometric but friendly. Avoids the 'scary medical' look."
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Descriptions, Instructions, Disclaimers",
+      "tracking": "tracking-normal",
+      "notes": "Highly legible digits and text. crucial for medical data."
+    },
+    "installation": "import '@fontsource/outfit'; import '@fontsource/manrope';"
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Deep Sage",
+        "hex": "#2D4A43",
+        "usage": "Primary Buttons, Active States, Strong Headings"
+      },
+      "secondary": {
+        "name": "Warm Bone",
+        "hex": "#F5F2EB",
+        "usage": "Page Backgrounds, Card Backgrounds (Light)"
+      },
+      "accent": {
+        "name": "Clay Terracotta",
+        "hex": "#C87961",
+        "usage": "Alerts, 'Lesion' highlights, Call to Actions (Secondary)"
+      },
+      "neutral": {
+        "name": "Stone Grey",
+        "hex": "#8C8C88",
+        "usage": "Subtitles, Inactive states"
+      },
+      "success": {
+        "name": "Muted Moss",
+        "hex": "#6B8E6B",
+        "usage": "Positive results, 'Healthy' indicators"
+      }
+    },
+    "background_strategy": "Use 'Warm Bone' (#F5F2EB) as the global background. Avoid pure white (#FFFFFF) except for inside input cards to create depth.",
+    "gradients": "None. Use solid colors and texture."
+  },
+  "visual_enhancers": {
+    "texture": "Add a subtle 'noise' overlay (opacity 0.03) to the entire app to kill the digital flatness.",
+    "radius": "rounded-2xl (16px) for cards, rounded-full for buttons.",
+    "shadows": "shadow-[0_8px_30px_rgb(0,0,0,0.04)] (Soft, diffuse ambient light).",
+    "borders": "1px solid rgba(0,0,0,0.06). Very subtle definition."
+  },
+  "layout_strategy": {
+    "global": "The 'Split Wizard' (Desktop) / 'Stacked Cards' (Mobile)",
+    "desktop_split": "Left 40% (Context/Education/Image) | Right 60% (Interactive Form)",
+    "grid_system": "Bento Grid Mode A (Tetris) for the Results Page.",
+    "spacing": "Generous. Use p-8 or p-12 for container padding. Don't cram."
+  },
+  "components": {
+    "buttons": {
+      "style": "Pill-shaped (rounded-full).",
+      "primary": "bg-[#2D4A43] text-white hover:bg-[#233A34] transition-transform active:scale-95",
+      "secondary": "bg-white border border-[#2D4A43]/20 text-[#2D4A43] hover:bg-[#F5F2EB]"
+    },
+    "cards": {
+      "style": "Neumorphic (Tactile) Lite.",
+      "classes": "bg-white rounded-2xl border border-black/5 shadow-sm hover:shadow-md transition-all duration-300",
+      "usage": "Selection options (e.g., 'Hand', 'Face'), Result cards."
+    },
+    "progress_bar": {
+      "style": "Segmented Pills.",
+      "description": "Instead of a continuous line, use small pill shapes for each step. Active step is filled Sage, future steps are empty borders."
+    },
+    "inputs": {
+      "style": "Minimalist Underline or Soft Filled.",
+      "classes": "bg-[#F5F2EB] border-transparent focus:border-[#2D4A43] focus:bg-white transition-colors rounded-lg"
+    }
+  },
+  "image_urls": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1758216434916-0819f9cd3a4d?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Soft flowing fabric beige - Use for 'Welcome' screen background (faded)",
+        "category": "texture"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1762158865543-0210bb954fd8?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Sand texture - Use for 'Results' page footer or accent",
+        "category": "texture"
+      }
+    ],
+    "trust_indicators": [
+      {
+        "url": "https://images.unsplash.com/photo-1601839777132-b3f4e455c369?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Medical professional/Nurse - Use for 'Consult a Doctor' CTA",
+        "category": "trust"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1679496124845-ac6957c8bffd?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Clean medical room/microscope - Use for 'Analysis' loading state",
+        "category": "trust"
+      }
+    ],
+    "mood_setters": [
+      {
+        "url": "https://images.pexels.com/photos/5659013/pexels-photo-5659013.jpeg",
+        "description": "Calm spa/wellness - Use for 'Healthy Skin' comparison or success state",
+        "category": "mood"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1547930684-0827d6426281?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Minimalist body sketch - Use as artistic cover for 'Body Part Selection' step",
+        "category": "illustration"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "STEP 1: Install fonts 'Outfit' and 'Manrope' immediately.",
+    "STEP 2: Configure Tailwind theme with the 'Organic & Earthy' palette defined above.",
+    "STEP 3: Build the 'WizardLayout' component first. It must handle the split-screen logic.",
+    "STEP 4: For the Body Part Selector, if interactive SVG is too complex, use a grid of 'Neumorphic Cards' with icons (use lucide-react icons like Hand, User, Foot).",
+    "STEP 5: Ensure the 'Results' page uses the 'Bento Grid' layout to show Condition Name, Probability, and Next Steps in separate, beautifully spaced blocks.",
+    "CRITICAL: Do not use standard HTML alerts. Use custom 'Callout' components with the Terracotta accent color for medical disclaimers."
+  ],
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts"
+  ]
+}
