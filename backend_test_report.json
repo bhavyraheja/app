@@ -1,0 +1,94 @@
+{
+  "summary": {
+    "total_tests": 14,
+    "passed_tests": 14,
+    "failed_tests": 0,
+    "success_rate": "100.0%"
+  },
+  "test_results": [
+    {
+      "test_name": "Root API Endpoint",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"message\": \"Skin Condition Assessment API\"\n}...",
+      "timestamp": "2026-01-22T18:32:37.149466"
+    },
+    {
+      "test_name": "Get Body Parts",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"hand\",\n    \"name\": \"Hand\",\n    \"subregions\": [\n      \"Palm\",\n      \"Back of hand\",\n      \"Fingers\",\n      \"Wrist\"\n    ]\n  },\n  {\n    \"id\": \"face\",\n    \"name\": \"Face\",\n    \"subregions\"...",
+      "timestamp": "2026-01-22T18:32:37.199693"
+    },
+    {
+      "test_name": "Body Parts Response Structure",
+      "success": true,
+      "details": "Found 6 body parts with correct structure",
+      "timestamp": "2026-01-22T18:32:37.200297"
+    },
+    {
+      "test_name": "Body Parts Content",
+      "success": true,
+      "details": "All expected body parts found: ['hand', 'face', 'arm', 'leg', 'torso', 'foot']",
+      "timestamp": "2026-01-22T18:32:37.200323"
+    },
+    {
+      "test_name": "Get Lesion Types",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"macule\",\n    \"name\": \"Macule\",\n    \"description\": \"Flat, colored spot (less than 1cm)\"\n  },\n  {\n    \"id\": \"patch\",\n    \"name\": \"Patch\",\n    \"description\": \"Flat, colored area (larger ...",
+      "timestamp": "2026-01-22T18:32:37.240211"
+    },
+    {
+      "test_name": "Lesion Types Response Structure",
+      "success": true,
+      "details": "Found 10 lesion types with correct structure",
+      "timestamp": "2026-01-22T18:32:37.240806"
+    },
+    {
+      "test_name": "Lesion Types Content",
+      "success": true,
+      "details": "Found expected lesion types: ['macule', 'patch', 'papule', 'plaque', 'nodule']",
+      "timestamp": "2026-01-22T18:32:37.240830"
+    },
+    {
+      "test_name": "Create Assessment",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"9ef361c2-90a8-4fb5-84e9-c7fc3ce8da5a\",\n  \"assessment_data\": {\n    \"body_part\": \"hand\",\n    \"subregion\": \"Palm\",\n    \"lesion_count\": 3,\n    \"lesion_types\": [\n      \"macule\",\n      \"papule\"\n ...",
+      "timestamp": "2026-01-22T18:32:37.281046"
+    },
+    {
+      "test_name": "Assessment Response Structure",
+      "success": true,
+      "details": "All required fields present",
+      "timestamp": "2026-01-22T18:32:37.281800"
+    },
+    {
+      "test_name": "Assessment Confidence Level",
+      "success": true,
+      "details": "Valid confidence level: High",
+      "timestamp": "2026-01-22T18:32:37.281819"
+    },
+    {
+      "test_name": "Assessment Conditions Structure",
+      "success": true,
+      "details": "Found 3 conditions with correct structure",
+      "timestamp": "2026-01-22T18:32:37.281829"
+    },
+    {
+      "test_name": "Invalid Assessment Data",
+      "success": true,
+      "details": "Status: 422, Response: {\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"subregion\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": {\n        \"body_part\": \"hand\"\n      },\n      \"u...",
+      "timestamp": "2026-01-22T18:32:37.317440"
+    },
+    {
+      "test_name": "Get Assessments History",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"99a32a60-e3fc-434d-9d43-672c74877e17\",\n    \"assessment_data\": {\n      \"body_part\": \"hand\",\n      \"subregion\": \"Palm\",\n      \"lesion_count\": 5,\n      \"lesion_types\": [\n        \"macule\"...",
+      "timestamp": "2026-01-22T18:32:37.364052"
+    },
+    {
+      "test_name": "Assessments History Structure",
+      "success": true,
+      "details": "Found 3 assessments in history",
+      "timestamp": "2026-01-22T18:32:37.364671"
+    }
+  ]
+}
