@@ -17,6 +17,14 @@ module.exports = {
                         sm: 'calc(var(--radius) - 4px)'
                 },
                 colors: {
+                        sage: {
+                                DEFAULT: '#2D4A43',
+                                dark: '#233A34',
+                        },
+                        bone: '#F5F2EB',
+                        terracotta: '#C87961',
+                        stone: '#8C8C88',
+                        moss: '#6B8E6B',
                         background: 'hsl(var(--background))',
                         foreground: 'hsl(var(--foreground))',
                         card: {
