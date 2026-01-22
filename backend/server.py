@@ -5,10 +5,9 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
 from typing import List
-import uuid
-from datetime import datetime, timezone
+from models import BodyPart, LesionType, SkinCondition, AssessmentInput, AssessmentResult
+from data import BODY_PARTS, LESION_TYPES, SKIN_CONDITIONS, match_conditions, get_confidence_level
 
 
 ROOT_DIR = Path(__file__).parent
@@ -26,45 +25,59 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
+# API Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Skin Condition Assessment API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+
+@api_router.get("/body-parts", response_model=List[BodyPart])
+async def get_body_parts():
+    """Get all available body parts"""
+    return BODY_PARTS
+
+
+@api_router.get("/lesion-types", response_model=List[LesionType])
+async def get_lesion_types():
+    """Get all lesion types"""
+    return LESION_TYPES
+
+
+@api_router.post("/assess", response_model=AssessmentResult)
+async def create_assessment(input: AssessmentInput):
+    """
+    Create a new skin condition assessment based on user input
+    """
+    # Match possible conditions
+    possible_conditions = match_conditions(input.lesion_types, input.lesion_count)
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
+    # Determine confidence level
+    confidence = get_confidence_level(len(possible_conditions))
+    
+    # Create assessment result
+    result = AssessmentResult(
+        assessment_data=input,
+        possible_conditions=possible_conditions,
+        confidence_level=confidence
+    )
+    
+    # Store in database
+    doc = result.model_dump()
     doc['timestamp'] = doc['timestamp'].isoformat()
+    doc['assessment_data'] = dict(doc['assessment_data'])
+    doc['possible_conditions'] = [dict(cond) for cond in doc['possible_conditions']]
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    await db.assessments.insert_one(doc)
+    
+    return result
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+
+@api_router.get("/assessments", response_model=List[AssessmentResult])
+async def get_assessments():
+    """Get all past assessments"""
+    assessments = await db.assessments.find({}, {"_id": 0}).to_list(100)
+    return assessments
+
 
 # Include the router in the main app
 app.include_router(api_router)
